@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A7D8F0">
+  <title>Happy Birthday, Glaiza! ♡</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <audio id="birthdayAudio" preload="none" loop playsinline>
+    <source src="assets/audio/happy-birthday-piano.webm" type="audio/webm">
+    <source src="assets/audio/happy-birthday-piano.wav" type="audio/wav">
+  </audio>
+
+  <div id="soundIntroModal" class="sound-intro-modal" role="dialog" aria-modal="true" aria-labelledby="soundIntroTitle" aria-hidden="true">
+    <div class="sound-intro-card">
+      <div class="sound-intro-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+
+      <span class="eyebrow">Final Chapter · Your Special Day</span>
+      <h2 id="soundIntroTitle">Before you see your cake, <em>Glaiza</em></h2>
+      <p>May I play a gentle <strong>Happy Birthday</strong> piano melody while you make a wish?</p>
+
+      <div class="intro-volume-box">
+        <div class="intro-volume-head">
+          <span>Piano Volume</span>
+          <span id="introVolumeValue">75%</span>
+        </div>
+        <input id="introVolumeSlider" class="volume-slider" type="range" min="0" max="100" value="75" aria-label="Starting piano volume">
+      </div>
+
+      <div class="sound-intro-actions">
+        <button id="enterWithMusicBtn" class="btn btn--primary" type="button">
+          <span>Play Piano Music</span>
+        </button>
+        <button id="enterQuietBtn" class="btn btn--soft" type="button">
+          <span>Continue Silently</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a class="brand-mark" href="#home" data-nav="home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Glaiza</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link is-active" href="#home" data-nav="home" aria-current="page">Home</a></li>
+        <li><a class="nav-link" href="#letter" data-nav="letter">Letter</a></li>
+        <li><a class="nav-link" href="#gallery" data-nav="gallery">Gallery</a></li>
+        <li><a class="nav-link" href="#memories" data-nav="memories">Notes</a></li>
+        <li><a class="nav-link" href="#cake" data-nav="cake">Cake</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div id="cakeAudioControls" class="audio-controls is-hidden">
+          <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Play Happy Birthday piano">
+            <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="sound-toggle__label">Piano Off</span>
+          </button>
+
+          <button id="volumeToggleBtn" class="volume-btn" type="button" aria-label="Adjust piano volume" aria-expanded="false" aria-controls="volumePopover">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <div id="volumePopover" class="volume-popover" role="region" aria-label="Piano volume control">
+            <div class="volume-popover__head">
+              <span>Piano Volume</span>
+              <span id="volumeValue">75%</span>
+            </div>
+            <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="75" aria-label="Piano volume">
+          </div>
+        </div>
+
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div id="drawerBackdrop" class="mobile-drawer__backdrop"></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__head">
+        <span class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Glaiza · Dec 6</span>
+        </span>
+        <button id="drawerClose" class="menu-toggle" style="display:inline-flex" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer__links">
+        <li><a class="is-active" href="#home" data-nav="home"><span>Home</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#letter" data-nav="letter"><span>Letter</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#gallery" data-nav="gallery"><span>Gallery</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#memories" data-nav="memories"><span>Little Notes</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#cake" data-nav="cake"><span>Cake</span><span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-main">
+
+    <div id="view-home" class="page-view is-active" data-page="home" data-title="Happy Birthday, Glaiza! ♡">
+      <section class="hero" aria-label="Birthday Welcome">
+        <div class="hero__content">
+          <div class="hero__date reveal">
+            <span class="eyebrow">December 6, 2026</span>
+          </div>
+
+          <h1 class="hero__title reveal reveal-delay-1">
+            <span>Happy Birthday,</span>
+            <span class="hero__name">Glaiza.</span>
+          </h1>
+
+          <p class="hero__lead reveal reveal-delay-2">
+            I made this website for you hehe. I know na it's not much, but I really wanted to do something sa birthday mo. I hope you'll like it and that it'll make you smile kahit konti. Enjoy your day, okay? You deserve it!! ♡
+          </p>
+
+          <div class="hero__actions reveal reveal-delay-3">
+            <a class="btn btn--primary" href="#letter" data-nav="letter">
+              <span>Open Your Surprise</span>
+              <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a class="btn btn--soft" href="#cake" data-nav="cake">
+              <span>Skip to the Cake</span>
+            </a>
+          </div>
+
+          <div class="hero__chapters reveal reveal-delay-4" aria-label="Experience Chapters">
+            <a class="chapter-pill" href="#letter" data-nav="letter">
+              <span class="chapter-pill__num">01</span>
+              <span class="chapter-pill__label">Letter</span>
+            </a>
+            <a class="chapter-pill" href="#gallery" data-nav="gallery">
+              <span class="chapter-pill__num">02</span>
+              <span class="chapter-pill__label">Photos</span>
+            </a>
+            <a class="chapter-pill" href="#memories" data-nav="memories">
+              <span class="chapter-pill__num">03</span>
+              <span class="chapter-pill__label">Little Notes</span>
+            </a>
+            <a class="chapter-pill" href="#cake" data-nav="cake">
+              <span class="chapter-pill__num">04</span>
+              <span class="chapter-pill__label">Make a Wish</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal reveal-delay-2">
+          <div class="portrait-frame" data-parallax>
+            <img class="birthday-hat" src="assets/icons/birthday-hat.svg" alt="" aria-hidden="true">
+            <div class="portrait-frame__inner">
+              <img src="assets/images/glaiza-hero.jpg" alt="Portrait of Glaiza in baby blue" width="1000" height="750" decoding="async">
+            </div>
+            <div class="portrait-caption">
+              <strong>For Glaiza</strong>
+              <span>December 6, 2026</span>
+            </div>
+
+            <div class="floating-badge float-gentle" aria-hidden="true">
+              <span class="floating-badge__swatch"></span>
+              <div class="floating-badge__text">
+                <small>Theme</small>
+                <span>Baby Blue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Made this website for you. Happy birthday, Glaiza! ♡</p>
+      </footer>
+    </div>
+
+    <div id="view-letter" class="page-view" data-page="letter" data-title="A Birthday Letter · Glaiza" hidden>
+      <header class="page-header reveal">
+        <span class="eyebrow">01 · A Letter</span>
+        <h1 class="page-title">A short <em>Letter</em></h1>
+        <p class="page-subtitle">Just something I wanted to tell you on your birthday.</p>
+      </header>
+
+      <section class="letter-stage reveal reveal-delay-1" aria-label="Birthday Letter">
+        <div id="envelopeGate" class="glass-card envelope-gate">
+          <div class="envelope-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+              <path d="M22 6l-10 7L2 6"></path>
+            </svg>
+          </div>
+          <h2>A Letter for You</h2>
+          <p>I wrote you something. Take your time reading it hehe.</p>
+          <button id="openLetterBtn" class="btn btn--primary" type="button">
+            <span>Read My Letter</span>
+          </button>
+        </div>
+
+        <article id="letterPaper" class="letter-paper is-collapsed">
+          <div class="letter-meta">
+            <span>December 6, 2026</span>
+            <span>Just a short birthday message</span>
+          </div>
+
+          <h2 class="letter-salutation">Dear Glaiza,</h2>
+
+          <div class="letter-body">
+            <p>
+              Happy birthday!! I hope you enjoy your day and have fun today. I hope makain mo yung mga favorite mo na pagkain, spend time with the people na you love, and just enjoy this special day. You deserve to be happy, especially today.
+            </p>
+
+            <p>
+              I actually wanted to make something for you pero ala na pala tayo deep connetion yk HAHAHA. So I decided to make this website nalang for you. It took me some time para mabuo yung web, but I really wanted to make something different for your birthday. and ito yun HAHAH. I hope you like it!!
+            </p>
+
+            <p>
+              I know things change and life goes on, but I'm still thankful na may nabuo tayong memories for 5months+. I genuinely wish you nothing but mga good things na mangyare sa buhay mo.
+            </p>
+
+            <p>
+              I hope you achieve mga pangarap mo sa buhay, i hope soon mag paid off na mga effort mo. I hope you always find reasons to smile, even on days na dadarating yung unexpected bad and mean day. And please, take care of yourself always, okay? Don't forget to rest and don't be too hard on yourself.
+            </p>
+
+            <p>
+              Anyway, ayoko na pahabain pa HAHAHA. I just wanted to make something for you and make your birthday a little more special or baka mainis ka kasi nag reach out pa'ko sayo knowing na nanahimik kana and masaya na sa buhay mo. You don't have to reply sa chat ko ah. I just hope you appreciate this little surprise.
+            </p>
+
+            <p>
+               Again, happy birthday, Glaiza!! I hope you'll have more happy moments, good opportunities, and blessings this year. You deserve all the good things. Enjoy your day!! ♡
+            </p>
+          </div>
+
+          <div class="letter-closing">
+            <p>Take care always,</p>
+            <div class="letter-signature">Anjun ♡</div>
+          </div>
+        </article>
+
+        <div class="page-next-bar reveal reveal-delay-2">
+          <div class="page-next-bar__meta">
+            <small>Next · Chapter 02</small>
+            <strong>02 · Photo Gallery</strong>
+          </div>
+          <a class="btn btn--soft" href="#gallery" data-nav="gallery">
+            <span>See the Photos</span>
+            <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Happy Birthday, Glaiza · December 6, 2026</p>
+      </footer>
+    </div>
+
+    <div id="view-gallery" class="page-view" data-page="gallery" data-title="Our Little Photo Gallery · Glaiza" hidden>
+      <header class="page-header reveal">
+        <span class="eyebrow">Chapter 02 · Photo Collection</span>
+        <h1 class="page-title">Little <em>Moments</em></h1>
+        <p class="page-subtitle">I added some of your pictures here hehe. Hope you like it!! ♡</p>
+      </header>
+
+      <section class="gallery-section" aria-label="Baby Blue Days">
+        <div class="gallery-section__head reveal">
+          <h2>Blueeee??</h2>
+          <span>04 Photos</span>
+        </div>
+
+        <div class="gallery-grid--portraits">
+          <figure class="gallery-item gallery-item--portrait reveal" tabindex="0" role="button" aria-label="View full screen: A little sunshine in baby blue" data-caption="Cuttiee">
+            <div class="gallery-item__media">
+              <img src="assets/images/glaiza-shore-smile.jpg" alt="Glaiza smiling by the shoreline in baby blue" loading="lazy" style="object-position: center 32%;" width="750" height="1000" decoding="async">
+              <figcaption class="gallery-item__overlay">
+                <span class="gallery-item__caption">Cuttiee</span>
+                <span class="gallery-item__expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item gallery-item--portrait reveal reveal-delay-1" tabindex="0" role="button" aria-label="View full screen: Just you, the beach, and the blue skies" data-caption="Meganon?">
+            <div class="gallery-item__media">
+              <img src="assets/images/glaiza-palms.jpg" alt="Glaiza standing along the beach with palm trees behind her" loading="lazy" style="object-position: center 32%;" width="750" height="1000" decoding="async">
+              <figcaption class="gallery-item__overlay">
+                <span class="gallery-item__caption">Meganun?</span>
+                <span class="gallery-item__expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item gallery-item--portrait reveal" tabindex="0" role="button" aria-label="View full screen: One of my favorite little moments" data-caption="Wowowow">
+            <div class="gallery-item__media">
+              <img src="assets/images/glaiza-waves.jpg" alt="Glaiza sitting on the sand beside gentle waves" loading="lazy" style="object-position: center 55%;" width="750" height="1000" decoding="async">
+              <figcaption class="gallery-item__overlay">
+                <span class="gallery-item__caption">Wowowow</span>
+                <span class="gallery-item__expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item gallery-item--portrait reveal reveal-delay-1" tabindex="0" role="button" aria-label="View full screen: Somewhere between the sea and the sky" data-caption="Yoohooo">
+            <div class="gallery-item__media">
+              <img src="assets/images/glaiza-horizon.jpg" alt="Glaiza looking out over the sea and green hillside" loading="lazy" style="object-position: center 45%;" width="750" height="1000" decoding="async">
+              <figcaption class="gallery-item__overlay">
+                <span class="gallery-item__caption">Yoohooo</span>
+                <span class="gallery-item__expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="gallery-section" aria-label="Little Glaiza">
+        <div class="gallery-section__head reveal">
+          <h2>Lil Glaiza yo</h2>
+          <span>02 Photos</span>
+        </div>
+
+        <div class="gallery-grid--throwbacks">
+          <figure class="gallery-item gallery-item--throwback-portrait reveal" tabindex="0" role="button" aria-label="View full screen: Little Glaiza, look at that smile!" data-caption="Cute fr">
+            <div class="gallery-item__media">
+              <img src="assets/images/glaiza-childhood-01.jpg" alt="Little Glaiza smiling and clapping in a pink dress" loading="lazy" style="object-position: center 22%;" width="640" height="960" decoding="async">
+              <figcaption class="gallery-item__overlay">
+                <span class="gallery-item__caption">Angcutee cutee</span>
+                <span class="gallery-item__expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item gallery-item--throwback-wide reveal reveal-delay-1" tabindex="0" role="button" aria-label="View full screen: A little throwback from your younger days" data-caption="Lil Glaiza w her Mom">
+            <div class="gallery-item__media">
+              <img src="assets/images/glaiza-childhood-02.jpg" alt="Little Glaiza in a pink dress being held warmly" loading="lazy" style="object-position: center 20%;" width="960" height="640" decoding="async">
+              <figcaption class="gallery-item__overlay">
+                <span class="gallery-item__caption">Lil Glaiza W her Mom</span>
+                <span class="gallery-item__expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <div class="page-next-bar reveal">
+        <div class="page-next-bar__meta">
+          <small>Next · Chapter 03</small>
+          <strong>03 · Little Notes &amp; Wishes</strong>
+        </div>
+        <a class="btn btn--soft" href="#memories" data-nav="memories">
+          <span>Continue</span>
+          <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <footer class="site-footer">
+        <p>Happy Birthday, Glaiza · December 6, 2026</p>
+      </footer>
+    </div>
+
+    <div id="view-memories" class="page-view" data-page="memories" data-title="Little Notes &amp; Wishes · Glaiza" hidden>
+      <header class="page-header reveal">
+        <span class="eyebrow">Chapter 03 · Little Notes</span>
+        <h1 class="page-title">Little <em>Things</em></h1>
+        <p class="page-subtitle">A few more things I wanted to tell you, kasi parang kulang talaga yung isang birthday letter lang lmao.</p>
+      </header>
+
+      <section class="glass-card then-now-card reveal" aria-label="Then and Now Portraits">
+        <div class="then-now-grid">
+          <figure class="keepsake-photo">
+            <div class="keepsake-photo__media">
+              <img src="assets/images/glaiza-childhood-01.jpg" alt="Little Glaiza smiling" loading="lazy" style="object-position: center 24%;" width="640" height="960" decoding="async">
+            </div>
+            <figcaption class="keepsake-photo__label">
+              <strong>Then</strong>
+              <span>Lil Glaiza Cutie</span>
+            </figcaption>
+          </figure>
+
+          <figure class="keepsake-photo">
+            <div class="keepsake-photo__media">
+              <img src="assets/images/glaiza-hero.jpg" alt="Glaiza smiling in baby blue" loading="lazy" style="object-position: center 22%;" width="1000" height="750" decoding="async">
+            </div>
+            <figcaption class="keepsake-photo__label">
+              <strong>Now</strong>
+              <span>Still Cute but Dragon</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="memories-grid" aria-label="Little Notes">
+        <article class="glass-card memory-card reveal">
+          <span class="memory-card__tag">Note 01</span>
+          <h2 class="memory-card__title">Your Smile</h2>
+          <p class="memory-card__text">Sana lagi kang may reason to smile hehe. I hope you never lose that smile, aight?</p>
+        </article>
+
+        <article class="glass-card memory-card reveal reveal-delay-1">
+          <span class="memory-card__tag">Note 02</span>
+          <h2 class="memory-card__title">Keep Being You</h2>
+          <p class="memory-card__text">Don't feel like you have to change yourself just to please other people, okay? You don't have to be someone else para lang matanggap ka nila. Just keep being yourself, kasi there's nothing wrong with that hehe.</p>
+        </article>
+
+        <article class="glass-card memory-card reveal">
+          <span class="memory-card__tag">Note 03</span>
+          <h2 class="memory-card__title">You Deserve Good Things</h2>
+          <p class="memory-card__text">I hope things go well for you, always. Sana makuha mo lahat ng things na pinagpe-pray and pinaghihirapan mo. I really wish you nothing but good things, kasi deserve mo naman talaga 'yun e.</p>
+        </article>
+
+        <article class="glass-card memory-card reveal reveal-delay-1">
+          <span class="memory-card__tag">Note 04</span>
+          <h2 class="memory-card__title">Always Take Care</h2>
+          <p class="memory-card__text">Don't forget to take care of yourself din, okay? Rest ka rin kapag pagod ka na, eat on time, and don't push yourself too much. I know you have things to do, but please don't forget yourself naman, ganun ka kasi minsan.</p>
+        </article>
+      </section>
+
+      <section class="glass-card wishes-section reveal" aria-label="A Few Wishes for You">
+        <div class="wishes-section__head">
+          <h2>Sana mangyari lahat 'to.</p>
+        </div>
+
+        <div class="wishes-list">
+          <div class="wish-tile">
+            <div class="wish-tile__num">i.</div>
+            <h3>More Peace</h3>
+            <p>I hope you have more days na hindi ka masyadong stressed or worried about things. Sana you get to enjoy life more and have time for yourself din.</p>
+          </div>
+
+          <div class="wish-tile">
+            <div class="wish-tile__num">ii.</div>
+            <h3>Genuine Happiness</h3>
+            <p>I hope you find happiness kahit sa mga simpleng bagay lang. Not just today or on special occasions, but even on random days. Sana lagi kang may reason to smile.</p>
+          </div>
+
+          <div class="wish-tile">
+            <div class="wish-tile__num">iii.</div>
+            <h3>Good People</h3>
+            <p>I hope you always have people around you na genuine yung care sa'yo, people who understand you and support you. You deserve to be surrounded by people who want nothing but the best for you.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-next-bar reveal">
+        <div class="page-next-bar__meta">
+          <small>Final Chapter</small>
+          <strong>04 · Your Birthday Cake</strong>
+        </div>
+        <a class="btn btn--primary" href="#cake" data-nav="cake">
+          <span>Let's Go to the Cake</span>
+          <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <footer class="site-footer">
+        <p>Happy Birthday, Glaiza · December 6, 2026</p>
+      </footer>
+    </div>
+
+    <div id="view-cake" class="page-view" data-page="cake" data-title="A Little Birthday Surprise · Glaiza" hidden>
+      <header class="page-header reveal">
+        <span class="eyebrow">Final Chapter · Your Special Day</span>
+        <h1 class="page-title">Your Birthday <em>Cake</em></h1>
+        <p class="page-subtitle">Ofc, hindi natin to taposin w/o cake HAHAHA. Here's a little baby-blue cake for zaiizai. Make a wish, then blow out your candles!</p>
+      </header>
+
+      <section class="surprise-stage reveal reveal-delay-1" aria-label="Interactive 3D Birthday Cake">
+        <div id="cakeCard" class="glass-card cake-card">
+          <div id="cakeViewport" class="cake-viewport">
+            <div class="cake-status-pill">
+              <span id="candleStatusDot" class="candle-dot" aria-hidden="true"></span>
+              <span id="candleStatusText">Candles are lit! Make a wish ♡</span>
+            </div>
+            <div class="cake-hint">Drag the cake to rotate it!</div>
+
+            <div id="cakeCanvasContainer" role="img" aria-label="Interactive 3D two-tier baby-blue birthday cake with five lit candles"></div>
+            <canvas id="cakeFallbackCanvas" aria-label="Interactive two-tier baby-blue birthday cake with five lit candles"></canvas>
+          </div>
+
+          <div class="cake-controls">
+            <p id="cakeInstruction" class="cake-instruction">Take your time, make a wish, and when you're ready, tap the button below!</p>
+            <div class="cake-btn-row">
+              <button id="blowCandlesBtn" class="btn btn--primary" type="button">
+                <span>Blow Out the Candles</span>
+              </button>
+
+              <button id="relightCandlesBtn" class="btn btn--soft" type="button" style="display: none;">
+                <span>Light Them Again</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <article id="finalWishCard" class="final-wish-card" aria-live="polite">
+          <h2>Happy Birthday, Glaiza!! ♡</h2>
+          <p>
+            Whatever you wished for, I hope matupad soon. I hope this year brings you more happiness, good health, answered prayers, and countless reasons to smile.
+          </p>
+          <p>
+            I hope you have a beautiful year ahead. Always take care of yourself, okay?
+          </p>
+          <p class="wish-signoff">You deserve good things. Enjoy your day!!</p>
+        </article>
+
+        <div class="page-next-bar reveal reveal-delay-2">
+          <div class="page-next-bar__meta">
+            <small>Start Over</small>
+            <strong>Back to the Beginning</strong>
+          </div>
+          <a class="btn btn--soft" href="#home" data-nav="home">
+            <span>Back to Home</span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Made this with care for you, Glaiza. December 6, 2026 ♡</p>
+      </footer>
+    </div>
+
+  </main>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full-screen photo viewer">
+    <button id="lightboxClose" class="lightbox__btn lightbox__close" type="button" aria-label="Close photo viewer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+
+    <button id="lightboxPrev" class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="lightbox__stage">
+      <div class="lightbox__img-wrap">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+      <div class="lightbox__meta">
+        <p id="lightboxCaption" class="lightbox__caption"></p>
+        <p id="lightboxCounter" class="lightbox__counter"></p>
+      </div>
+    </div>
+
+    <button id="lightboxNext" class="lightbox__btn lightbox__next" type="button" aria-label="Next photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/cake.js"></script>
+  <script defer src="js/navigation.js"></script>
+</body>
+</html>
