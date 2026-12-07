@@ -1,0 +1,231 @@
+.gallery-section {
+  margin-bottom: 54px;
+}
+
+.gallery-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(32, 59, 86, 0.09);
+}
+
+.gallery-section__head h2 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.gallery-section__head span {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+/* Primary 3:4 Portrait Grid (4 beach photos in baby blue) */
+.gallery-grid--portraits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Secondary Throwback Grid (1 portrait + 1 landscape) */
+.gallery-grid--throwbacks {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  contain: layout style;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.gallery-item__media {
+  position: relative;
+  border-radius: 17px;
+  overflow: hidden;
+  background: var(--ice-blue);
+  height: 100%;
+}
+
+.gallery-item--portrait .gallery-item__media {
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-item--throwback-portrait .gallery-item__media {
+  aspect-ratio: 4 / 5;
+}
+
+.gallery-item--throwback-wide .gallery-item__media {
+  aspect-ratio: 3 / 2;
+  height: 100%;
+}
+
+.gallery-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover .gallery-item__media img {
+  transform: scale(1.04);
+}
+
+.gallery-item__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 40px 18px 16px;
+  background: linear-gradient(to top, rgba(20, 40, 62, 0.74) 0%, rgba(20, 40, 62, 0) 100%);
+  color: var(--white);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover .gallery-item__overlay,
+.gallery-item:focus-visible .gallery-item__overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-item__caption {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.gallery-item__expand {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+}
+
+/* Full-Screen Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(14, 28, 44, 0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox__stage {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox.is-open .lightbox__stage {
+  transform: scale(1);
+}
+
+.lightbox__img-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  max-height: 76vh;
+}
+
+.lightbox__img-wrap img {
+  max-height: 76vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.lightbox__meta {
+  margin-top: 16px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.lightbox__caption {
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.lightbox__counter {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--baby-blue);
+  margin-top: 4px;
+}
+
+.lightbox__btn {
+  position: fixed;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox__btn:hover {
+  background: rgba(167, 216, 240, 0.35);
+  transform: scale(1.06);
+}
+
+.lightbox__close { top: 22px; right: 22px; }
+.lightbox__prev  { left: 22px; top: 50%; transform: translateY(-50%); }
+.lightbox__next  { right: 22px; top: 50%; transform: translateY(-50%); }
+
+.lightbox__prev:hover,
+.lightbox__next:hover {
+  transform: translateY(-50%) scale(1.06);
+}

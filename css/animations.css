@@ -1,0 +1,70 @@
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes soundBar {
+  0%, 100% { height: 4px; }
+  50%      { height: 12px; }
+}
+
+@keyframes gentleEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wishReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.letter-paper.is-revealed {
+  animation: letterUnfold 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal {
+  animation: gentleEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-delay-1 { animation-delay: 0.04s; }
+.reveal-delay-2 { animation-delay: 0.08s; }
+.reveal-delay-3 { animation-delay: 0.12s; }
+.reveal-delay-4 { animation-delay: 0.16s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
