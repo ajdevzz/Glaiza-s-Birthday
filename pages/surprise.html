@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A7D8F0">
+  <title>A Little Birthday Surprise · Glaiza</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <audio id="birthdayAudio" preload="none" loop playsinline>
+    <source src="../assets/audio/happy-birthday-piano.webm" type="audio/webm">
+    <source src="../assets/audio/happy-birthday-piano.wav" type="audio/wav">
+  </audio>
+
+  <div id="soundIntroModal" class="sound-intro-modal is-visible" role="dialog" aria-modal="true" aria-labelledby="soundIntroTitle" aria-hidden="false">
+    <div class="sound-intro-card">
+      <div class="sound-intro-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+
+      <span class="eyebrow">Final Chapter · Your Special Day</span>
+      <h2 id="soundIntroTitle">Before you see your cake, <em>Glaiza</em></h2>
+      <p>May I play a gentle <strong>Happy Birthday</strong> piano melody while you make a wish?</p>
+
+      <div class="intro-volume-box">
+        <div class="intro-volume-head">
+          <span>Piano Volume</span>
+          <span id="introVolumeValue">75%</span>
+        </div>
+        <input id="introVolumeSlider" class="volume-slider" type="range" min="0" max="100" value="75" aria-label="Starting piano volume">
+      </div>
+
+      <div class="sound-intro-actions">
+        <button id="enterWithMusicBtn" class="btn btn--primary" type="button">
+          <span>Play Piano Music</span>
+        </button>
+        <button id="enterQuietBtn" class="btn btn--soft" type="button">
+          <span>Continue Silently</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Glaiza</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../index.html">Home</a></li>
+        <li><a class="nav-link" href="letter.html">Letter</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="memories.html">Little Notes</a></li>
+        <li><a class="nav-link is-active" href="surprise.html" aria-current="page">Cake</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="audio-controls">
+          <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Play Happy Birthday piano">
+            <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="sound-toggle__label">Piano Off</span>
+          </button>
+
+          <button id="volumeToggleBtn" class="volume-btn" type="button" aria-label="Adjust piano volume" aria-expanded="false" aria-controls="volumePopover">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <div id="volumePopover" class="volume-popover" role="region" aria-label="Piano volume control">
+            <div class="volume-popover__head">
+              <span>Piano Volume</span>
+              <span id="volumeValue">75%</span>
+            </div>
+            <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="75" aria-label="Piano volume">
+          </div>
+        </div>
+
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div id="drawerBackdrop" class="mobile-drawer__backdrop"></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__head">
+        <span class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Glaiza · Dec 6</span>
+        </span>
+        <button id="drawerClose" class="menu-toggle" style="display:inline-flex" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer__links">
+        <li><a href="../index.html"><span>Home</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="letter.html"><span>Letter</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="gallery.html"><span>Gallery</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="memories.html"><span>Little Notes</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="is-active" href="surprise.html"><span>Cake</span><span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-main">
+    <header class="page-header reveal">
+      <span class="eyebrow">Final Chapter · Your Special Day</span>
+      <h1 class="page-title">Your Birthday <em>Cake</em></h1>
+      <p class="page-subtitle">Of course, we can't end this without a cake! HAHAHA. Here's a little baby-blue cake just for you. Make a wish, then blow out your candles!</p>
+    </header>
+
+    <section class="surprise-stage reveal reveal-delay-1" aria-label="Interactive 3D Birthday Cake">
+      <div id="cakeCard" class="glass-card cake-card">
+        <div id="cakeViewport" class="cake-viewport">
+          <div class="cake-status-pill">
+            <span id="candleStatusDot" class="candle-dot" aria-hidden="true"></span>
+            <span id="candleStatusText">Candles are lit! Make a wish ♡</span>
+          </div>
+          <div class="cake-hint">Drag the cake to rotate it!</div>
+
+          <div id="cakeCanvasContainer" role="img" aria-label="Interactive 3D two-tier baby-blue birthday cake with five lit candles"></div>
+          <canvas id="cakeFallbackCanvas" aria-label="Interactive two-tier baby-blue birthday cake with five lit candles"></canvas>
+        </div>
+
+        <div class="cake-controls">
+          <p id="cakeInstruction" class="cake-instruction">Take your time, make a wish, and when you're ready, tap the button below!</p>
+          <div class="cake-btn-row">
+            <button id="blowCandlesBtn" class="btn btn--primary" type="button">
+              <span>Blow Out the Candles</span>
+            </button>
+
+            <button id="relightCandlesBtn" class="btn btn--soft" type="button" style="display: none;">
+              <span>Light Them Again</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <article id="finalWishCard" class="final-wish-card" aria-live="polite">
+        <h2>Happy Birthday, Glaiza!! ♡</h2>
+        <p>
+          Whatever you wished for, I hope you get it someday. I hope this year brings you more happiness, good health, answered prayers, and countless reasons to smile.
+        </p>
+        <p>
+          I hope you have a beautiful year ahead. Always take care of yourself, okay?
+        </p>
+        <p class="wish-signoff">You deserve good things. Enjoy your day!!</p>
+      </article>
+
+      <div class="page-next-bar reveal reveal-delay-2">
+        <div class="page-next-bar__meta">
+          <small>Start Over</small>
+          <strong>Back to the Beginning</strong>
+        </div>
+        <a class="btn btn--soft" href="../index.html">
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made this with care for you, Glaiza. December 6, 2026 ♡</p>
+  </footer>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/cake.js"></script>
+  <script defer src="../js/navigation.js"></script>
+</body>
+</html>

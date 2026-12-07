@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A7D8F0">
+  <title>A Birthday Letter · Glaiza</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Glaiza</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../index.html">Home</a></li>
+        <li><a class="nav-link is-active" href="letter.html" aria-current="page">Letter</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="memories.html">Little Notes</a></li>
+        <li><a class="nav-link" href="surprise.html">Cake</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div id="drawerBackdrop" class="mobile-drawer__backdrop"></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__head">
+        <span class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Glaiza · Dec 6</span>
+        </span>
+        <button id="drawerClose" class="menu-toggle" style="display:inline-flex" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer__links">
+        <li><a href="../index.html"><span>Home</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="is-active" href="letter.html"><span>Letter</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="gallery.html"><span>Gallery</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="memories.html"><span>Little Notes</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="surprise.html"><span>Cake</span><span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <header class="page-header reveal">
+      <span class="eyebrow">Chapter 01 · A Letter</span>
+      <h1 class="page-title">A Little <em>Letter</em></h1>
+      <p class="page-subtitle">Just something I wanted to tell you on your special day.</p>
+    </header>
+
+    <section class="letter-stage reveal reveal-delay-1" aria-label="Birthday Letter">
+      <div id="envelopeGate" class="glass-card envelope-gate">
+        <div class="envelope-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="M22 6l-10 7L2 6"></path>
+          </svg>
+        </div>
+        <h2>A Letter for You</h2>
+        <p>I wrote you something. Take your time reading it, no rush hehe.</p>
+        <button id="openLetterBtn" class="btn btn--primary" type="button">
+          <span>Read My Letter</span>
+        </button>
+      </div>
+
+      <article id="letterPaper" class="letter-paper is-collapsed">
+        <div class="letter-meta">
+          <span>December 6, 2026</span>
+          <span>Just a little birthday message</span>
+        </div>
+
+        <h2 class="letter-salutation">Dear Glaiza,</h2>
+
+        <div class="letter-body">
+          <p>
+            imy
+          </p>
+
+          <p>
+            imy
+          </p>
+
+          <p>
+            imy
+          </p>
+
+          <p>
+            imy
+          </p>
+
+          <p>
+            imy
+          </p>
+
+          <p>imy</p>
+        </div>
+
+        <div class="letter-closing">
+          <p>Take care always,</p>
+          <div class="letter-signature">Anjun ♡</div>
+        </div>
+      </article>
+
+      <div class="page-next-bar reveal reveal-delay-2">
+        <div class="page-next-bar__meta">
+          <small>Next · Chapter 02</small>
+          <strong>02 · Photo Gallery</strong>
+        </div>
+        <a class="btn btn--soft" href="gallery.html">
+          <span>See the Photos</span>
+          <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Happy Birthday, Glaiza · December 6, 2026</p>
+  </footer>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+</body>
+</html>

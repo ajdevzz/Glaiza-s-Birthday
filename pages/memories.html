@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A7D8F0">
+  <title>Little Notes &amp; Wishes · Glaiza</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Glaiza</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="../index.html">Home</a></li>
+        <li><a class="nav-link" href="letter.html">Letter</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link is-active" href="memories.html" aria-current="page">Little Notes</a></li>
+        <li><a class="nav-link" href="surprise.html">Cake</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div id="drawerBackdrop" class="mobile-drawer__backdrop"></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__head">
+        <span class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Glaiza · Dec 6</span>
+        </span>
+        <button id="drawerClose" class="menu-toggle" style="display:inline-flex" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer__links">
+        <li><a href="../index.html"><span>Home</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="letter.html"><span>Letter</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="gallery.html"><span>Gallery</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="is-active" href="memories.html"><span>Little Notes</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="surprise.html"><span>Cake</span><span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <header class="page-header reveal">
+      <span class="eyebrow">Chapter 03 · Little Notes</span>
+      <h1 class="page-title">Little <em>Things</em></h1>
+      <p class="page-subtitle">A few things I wanted to tell you, because one birthday letter isn't enough hehe.</p>
+    </header>
+
+    <section class="glass-card then-now-card reveal" aria-label="Then and Now Portraits">
+      <div class="then-now-grid">
+        <figure class="keepsake-photo">
+          <div class="keepsake-photo__media">
+            <img src="../assets/images/glaiza-childhood-01.jpg" alt="Little Glaiza smiling" loading="lazy" style="object-position: center 24%;" width="640" height="960" decoding="async">
+          </div>
+          <figcaption class="keepsake-photo__label">
+            <strong>Then</strong>
+            <span>Little Glaiza</span>
+          </figcaption>
+        </figure>
+
+        <figure class="keepsake-photo">
+          <div class="keepsake-photo__media">
+            <img src="../assets/images/glaiza-hero.jpg" alt="Glaiza smiling in baby blue" loading="lazy" style="object-position: center 22%;" width="1000" height="750" decoding="async">
+          </div>
+          <figcaption class="keepsake-photo__label">
+            <strong>Now</strong>
+            <span>December 6, 2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Four Personal Notes -->
+    <section class="memories-grid" aria-label="Little Notes">
+      <article class="glass-card memory-card reveal">
+        <span class="memory-card__tag">Note 01</span>
+        <h2 class="memory-card__title">Your Smile</h2>
+        <p class="memory-card__text">
+          I hope you never lose that smile of yours. It's one of those little things that can make an ordinary day feel a little better.
+        </p>
+      </article>
+
+      <article class="glass-card memory-card reveal reveal-delay-1">
+        <span class="memory-card__tag">Note 02</span>
+        <h2 class="memory-card__title">Keep Being You</h2>
+        <p class="memory-card__text">
+          I hope you never feel like you have to change who you are just to make other people happy. There's nothing wrong with being yourself.
+        </p>
+      </article>
+
+      <article class="glass-card memory-card reveal">
+        <span class="memory-card__tag">Note 03</span>
+        <h2 class="memory-card__title">You Deserve Good Things</h2>
+        <p class="memory-card__text">
+          I genuinely hope life gives you more reasons to be happy. I hope the things you've been praying and working for slowly find their way to you.
+        </p>
+      </article>
+
+      <article class="glass-card memory-card reveal reveal-delay-1">
+        <span class="memory-card__tag">Note 04</span>
+        <h2 class="memory-card__title">Always Take Care</h2>
+        <p class="memory-card__text">
+          Don't forget to take care of yourself, okay? Get enough rest, eat properly, and don't put too much pressure on yourself. Your happiness matters too.
+        </p>
+      </article>
+    </section>
+
+    <section class="glass-card wishes-section reveal" aria-label="A Few Wishes for You">
+      <div class="wishes-section__head">
+        <h2>A Few Wishes for You</h2>
+        <p>Just three little things I hope this new chapter brings you.</p>
+      </div>
+
+      <div class="wishes-list">
+        <div class="wish-tile">
+          <div class="wish-tile__num">i.</div>
+          <h3>More Peace</h3>
+          <p>I hope you have more peaceful days, less stress, and enough time to enjoy the little things.</p>
+        </div>
+
+        <div class="wish-tile">
+          <div class="wish-tile__num">ii.</div>
+          <h3>Genuine Happiness</h3>
+          <p>Not just happiness on special occasions, but even on random ordinary days when you least expect it.</p>
+        </div>
+
+        <div class="wish-tile">
+          <div class="wish-tile__num">iii.</div>
+          <h3>Good People</h3>
+          <p>I hope you always have people around you who genuinely care, understand you, and want to see you doing well.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-next-bar reveal">
+      <div class="page-next-bar__meta">
+        <small>Final Chapter</small>
+        <strong>04 · Your Birthday Cake</strong>
+      </div>
+      <a class="btn btn--primary" href="surprise.html">
+        <span>Let's Go to the Cake</span>
+        <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Happy Birthday, Glaiza · December 6, 2026</p>
+  </footer>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/navigation.js"></script>
+</body>
+</html>
