@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none">
+  <defs>
+    <linearGradient id="hatCone" x1="30%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#E3F5FF"/>
+      <stop offset="48%" stop-color="#A7D8F0"/>
+      <stop offset="100%" stop-color="#76B7DC"/>
+    </linearGradient>
+    <linearGradient id="hatShadow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#203B56" stop-opacity="0.18"/>
+    </linearGradient>
+    <radialGradient id="pomGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#EEF8FF"/>
+      <stop offset="100%" stop-color="#CBE7F7"/>
+    </radialGradient>
+    <filter id="softDrop" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#203B56" flood-opacity="0.22"/>
+    </filter>
+    <clipPath id="coneClip">
+      <path d="M100 32 L166 184 Q100 206 34 184 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#softDrop)">
+    <!-- Main Cone -->
+    <path d="M100 32 L166 184 Q100 206 34 184 Z" fill="url(#hatCone)"/>
+
+    <!-- Diagonal Soft White Satin Stripes & Gold Polka Accents Clipped to Cone -->
+    <g clip-path="url(#coneClip)">
+      <path d="M40 85 L155 45 L162 60 L35 102 Z" fill="#FFFFFF" fill-opacity="0.52"/>
+      <path d="M25 135 L170 86 L178 102 L22 154 Z" fill="#FFFFFF" fill-opacity="0.52"/>
+      <path d="M20 182 L182 128 L188 144 L22 198 Z" fill="#FFFFFF" fill-opacity="0.46"/>
+
+      <!-- Delicate Champagne-Gold Dots & Sparkle -->
+      <circle cx="96" cy="90" r="4.2" fill="#F3D9A4"/>
+      <circle cx="122" cy="126" r="4.6" fill="#F3D9A4"/>
+      <circle cx="72" cy="146" r="4.2" fill="#F3D9A4"/>
+      <circle cx="106" cy="166" r="3.8" fill="#F3D9A4"/>
+      <circle cx="144" cy="165" r="3.5" fill="#F3D9A4"/>
+
+      <!-- 3D Cylindrical Shading Overlay -->
+      <path d="M100 32 L166 184 Q100 206 34 184 Z" fill="url(#hatShadow)"/>
+    </g>
+
+    <!-- Subtle Rim Outline -->
+    <path d="M100 32 L166 184 Q100 206 34 184 Z" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5"/>
+
+    <!-- Fluffy Scalloped Brim Trim -->
+    <g fill="url(#pomGrad)" stroke="#D7ECFA" stroke-width="1">
+      <circle cx="38" cy="184" r="12.5"/>
+      <circle cx="56" cy="190" r="13"/>
+      <circle cx="77" cy="194" r="13.5"/>
+      <circle cx="100" cy="196" r="14"/>
+      <circle cx="123" cy="194" r="13.5"/>
+      <circle cx="144" cy="190" r="13"/>
+      <circle cx="162" cy="184" r="12.5"/>
+    </g>
+
+    <!-- Fluffy Tip Pom-Pom -->
+    <g>
+      <circle cx="100" cy="28" r="17" fill="url(#pomGrad)" stroke="#D7ECFA" stroke-width="1.2"/>
+      <circle cx="93" cy="23" r="6" fill="#FFFFFF" fill-opacity="0.8"/>
+      <circle cx="108" cy="22" r="5" fill="#FFFFFF" fill-opacity="0.7"/>
+      <circle cx="100" cy="18" r="5.5" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+  </g>
+</svg>
