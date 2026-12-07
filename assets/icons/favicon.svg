@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7F0FF"/>
+      <stop offset="100%" stop-color="#7ABCE0"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="55%" stop-color="#FFB347"/>
+      <stop offset="100%" stop-color="#F28C28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Baby-Blue Rounded Tile -->
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+
+  <!-- Candle Flame Glow -->
+  <circle cx="32" cy="14.5" r="8.5" fill="#FFF3B0" fill-opacity="0.45"/>
+
+  <!-- Candle Flame -->
+  <path d="M32 6.5 C35.5 11.2 37 14 37 16.5 C37 19.3 34.8 21.5 32 21.5 C29.2 21.5 27 19.3 27 16.5 C27 14 28.5 11.2 32 6.5 Z" fill="url(#flame)"/>
+  <ellipse cx="32" cy="16.8" rx="2.1" ry="3.2" fill="#FFFBE0"/>
+
+  <!-- Candle Stick -->
+  <rect x="29" y="21.5" width="6" height="10.5" rx="2" fill="#FFFFFF"/>
+  <rect x="29" y="25.5" width="6" height="2.2" fill="#F3D9A4"/>
+
+  <!-- Cake Body -->
+  <rect x="13" y="31" width="38" height="21" rx="6" fill="#203B56"/>
+
+  <!-- White Frosting Cap & Drips -->
+  <path d="M13 36.5 C13 33.4 15.5 31 18.5 31 H45.5 C48.5 31 51 33.4 51 36.5 V39.2 C51 41.2 49.4 42.6 47.6 42.6 C45.8 42.6 44.5 41.3 44.2 39.6 C43.8 42.2 41.7 44 39.2 44 C36.7 44 34.7 42.2 34.3 39.7 C33.9 41.6 32.2 42.8 30.3 42.8 C28.4 42.8 26.8 41.6 26.4 39.8 C25.9 42.3 23.8 44 21.3 44 C18.8 44 16.8 42.2 16.4 39.8 C16 41.4 14.7 42.4 13 42.2 Z" fill="#FFFFFF"/>
+
+  <!-- Cake Plate Base -->
+  <rect x="9" y="51" width="46" height="4.5" rx="2.25" fill="#FFFFFF"/>
+</svg>
